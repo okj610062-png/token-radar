@@ -1,0 +1,14 @@
+{
+  "name": "token-radar",
+  "version": "1.0.0",
+  "description": "Token launch radar for Solana & EVM",
+  "main": "main.ts",
+  "scripts": {
+    "start": "node --import tsx/esm main.ts"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.0"
+  }
+}
