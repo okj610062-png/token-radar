@@ -42,6 +42,14 @@ if (issue !== null) {
   process.stderr.write(`token radar: the board the gate refuses: ${issue}\n`);
   process.exit(1);
 }
+// Every row must be a protocol the snapshot itself lists: an invented slug fails the gate.
+const known = new Set(snapshot.protocols.map((p) => p.slug));
+for (const row of board) {
+  if (!known.has(row.slug)) {
+    process.stderr.write(`token radar: row ${row.rank} names ${row.slug}, which the snapshot does not list\n`);
+    process.exit(1);
+  }
+}
 
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'board.json'), `${JSON.stringify({ rows: board })}\n`);
